@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AVIATOR CRACKER +V7</title>
+
+<!-- Font -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#000;
+  --panel:#07070a;
+  --neon:#ff1744;
+  --muted:#9aa0a6;
+  --glass: rgba(255,255,255,0.03);
+  --glow: 0 0 14px rgba(255,23,68,0.12);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:linear-gradient(180deg,#000,#06060a);font-family:'Orbitron',system-ui,-apple-system,Segoe UI,sans-serif;color:#fff;text-transform:uppercase}
+.wrap{max-width:980px;margin:14px auto;padding:14px}
+.header{display:flex;justify-content:space-between;align-items:center}
+.brand{color:var(--neon);font-weight:900;letter-spacing:2px}
+.muted{color:var(--muted);font-size:12px}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:12px;border-radius:12px;box-shadow:var(--glow);margin-top:12px;border:1px solid rgba(255,23,68,0.06)}
+.row{display:flex;gap:12px;align-items:center}
+.preset-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:8px}
+.preset-btn{padding:10px;border-radius:8px;border:1px solid rgba(255,23,68,0.12);background:linear-gradient(180deg, rgba(255,23,68,0.06), rgba(255,23,68,0.02));color:var(--neon);font-weight:900;cursor:pointer;text-align:center}
+.input{padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--neon);font-weight:700;text-transform:none}
+.add-btn{padding:10px 12px;border-radius:8px;border:1px solid rgba(255,23,68,0.16);background:linear-gradient(90deg,rgba(255,23,68,0.12),rgba(255,23,68,0.04));color:var(--neon);font-weight:900;cursor:pointer}
+.small-muted{color:var(--muted);font-size:12px}
+.history-list{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.badge{background:linear-gradient(90deg, rgba(255,23,68,0.06), rgba(255,23,68,0.02));padding:6px 8px;border-radius:8px;font-weight:800;color:var(--neon);text-transform:uppercase;box-shadow:0 0 8px rgba(255,23,68,0.06)}
+/* Simple prediction block */
+.pred-block{margin-top:12px;padding:14px;border-radius:10px;background:linear-gradient(90deg, rgba(255,23,68,0.03), rgba(255,23,68,0.01));border:1px solid rgba(255,23,68,0.06);display:flex;flex-direction:column;gap:10px;align-items:center}
+.pred-title{font-size:13px;color:var(--muted)}
+.pred-val{font-size:28px;font-weight:900;color:#fff;text-shadow:0 0 12px rgba(255,23,68,0.16)}
+.conf-val{font-size:20px;font-weight:900;color:var(--neon);text-shadow:0 0 10px rgba(255,23,68,0.12)}
+.footer{margin-top:18px;color:var(--muted);font-size:12px;text-align:center}
+.action-area{position:fixed;left:0;right:0;bottom:18px;display:flex;justify-content:center;pointer-events:none}
+.action-inner{width:100%;max-width:980px;padding:12px;display:flex;justify-content:center;pointer-events:auto}
+.analyze-btn{width:140px;height:140px;border-radius:50%;background:linear-gradient(90deg,#ff1744,#ff6b6b);border:4px solid rgba(120,0,40,0.6);color:black;font-weight:900;font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 12px 40px rgba(255,23,68,0.12)}
+.analyze-sub{font-size:11px;letter-spacing:1px}
+.plane{position:fixed;right:-220px;top:18%;width:160px;height:48px;pointer-events:none;opacity:0;z-index:9999}
+.plane svg{width:100%;height:100%}
+@media(max-width:720px){ .preset-grid{grid-template-columns:repeat(4,1fr)} .analyze-btn{width:110px;height:110px} .action-inner{padding:0 12px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div>
+      <div class="brand">AVIATOR CRACKER +V7</div>
+      <div class="muted">MANUAL MULTIPLIER ENTRY • PROBABILITY GUIDANCE</div>
+    </div>
+    <div style="text-align:right">
+      <div class="small-muted">STATUS</div>
+      <div id="statusBadge" style="font-weight:900;color:var(--neon);text-shadow:0 0 8px rgba(255,23,68,0.25)">LOCKED</div>
+    </div>
+  </div>
+
+  <!-- LICENSE OVERLAY -->
+  <div id="licenseOverlay" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(0,0,0,0.92),rgba(0,0,0,0.98));z-index:9999">
+    <div style="max-width:420px;width:94%;text-align:center" class="card">
+      <div style="font-weight:900;color:var(--neon);font-size:20px;margin-bottom:8px">AVIATOR CRACKER +V7</div>
+      <div class="small-muted">Input license key in order to access the Aviator Cracker.</div>
+      <input id="licenseInput" style="width:100%;margin-top:12px;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--neon);font-weight:900" autocomplete="off" />
+      <div style="display:flex;gap:8px;justify-content:center;margin-top:12px">
+        <button id="licenseSubmit" class="add-btn">UNLOCK</button>
+      </div>
+      <div id="licenseError" style="color:#ff7b7b;margin-top:10px;display:none;font-weight:900"></div>
+      <div class="small-muted" style="margin-top:10px">License expires: <strong>31-Dec-2070</strong></div>
+    </div>
+  </div>
+
+  <!-- MAIN UI (locked until key valid) -->
+  <div id="mainUI" style="display:none">
+
+    <!-- Controls card -->
+    <div class="card">
+      <div class="row" style="align-items:flex-start">
+        <div style="flex:1">
+          <div class="small-muted">QUICK-ADD LAST ROUND</div>
+          <div id="presetGrid" class="preset-grid"></div>
+
+          <div style="display:flex;gap:8px;margin-top:10px;align-items:center">
+            <input id="customInput" class="input" type="text" placeholder="ENTER MULTIPLIER (E.G. 3.45)" />
+            <button id="addCustom" class="add-btn">ADD</button>
+            <button id="clearAll" class="add-btn" style="background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--neon)">CLEAR</button>
+          </div>
+
+          <div class="small-muted" style="margin-top:10px">LAST ROUNDS (most recent right)</div>
+          <div id="historyList" class="history-list"></div>
+        </div>
+
+        <div style="width:340px;margin-left:12px">
+          <div class="small-muted">ANALYSE & CRACK</div>
+
+          <!-- Prediction block (simple) -->
+          <div id="predictionBlock" class="pred-block" style="margin-top:8px">
+            <div class="pred-title">PREDICTION FOR NEXT ROUND</div>
+            <div id="predRange" class="pred-val">—</div>
+            <div class="pred-title">CONFIDENCE</div>
+            <div id="predConf" class="conf-val">—</div>
+            <div style="margin-top:6px;font-size:12px;color:var(--muted)">Powered by ELITE MARKET TRADERS ACADEMY</div>
+          </div>
+
+          <div style="margin-top:10px;text-align:center">
+            <div class="small-muted">LAST ACTION</div>
+            <div id="lastAction" style="font-weight:900;color:var(--neon);margin-top:6px">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">MANUAL ENTRY ONLY — ANALYSES ARE PROBABILITY GUIDANCE.</div>
+  </div>
+</div>
+
+<!-- plane animation -->
+<div class="plane" id="plane">
+  <svg viewBox="0 0 240 80" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#ff1744" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 40 L80 30 L110 20 L130 18 L140 20 L175 35 L220 45" />
+      <path d="M80 30 L90 40 L80 50" />
+      <circle cx="20" cy="40" r="2" fill="#ff1744"/>
+    </g>
+  </svg>
+</div>
+
+<!-- analyze button fixed bottom -->
+<div class="action-area" aria-hidden="false">
+  <div class="action-inner">
+    <button id="analyzeBtn" class="analyze-btn">
+      <div style="font-size:13px">ANALYSE</div>
+      <div class="analyze-sub">AND CRACK</div>
+    </button>
+  </div>
+</div>
+
+<script>
+/* --- CONFIG --- */
+const STORAGE_KEY = "aviator_cracker_v7_state_simple_v1";
+const PRESETS = [1.00,1.01,1.05,1.10,1.20,1.30,1.50,2.0,3.0,5.0,8.0,10.0,15.0,20.0,30.0,50.0];
+const EXPIRY = new Date("2070-12-31T23:59:59Z"); // expiry date
+
+/* --- STATE --- */
+let state = { rounds: [], history: [], activeKey: null };
+
+/* --- Persistence --- */
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw) state = JSON.parse(raw);
+  }catch(e){ console.warn(e); }
+}
+function saveState(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+/* --- Helpers --- */
+function round2(x){ return Math.round(x*100)/100; }
+function tail(n){ return state.rounds.slice(-n); }
+
+/* --- Presets render --- */
+const presetGrid = document.getElementById("presetGrid");
+const historyList = document.getElementById("historyList");
+const statusBadge = document.getElementById("statusBadge");
+const predRange = document.getElementById("predRange");
+const predConf = document.getElementById("predConf");
+const lastAction = document.getElementById("lastAction");
+
+function renderPresets(){
+  presetGrid.innerHTML = "";
+  PRESETS.forEach(n=>{
+    const btn = document.createElement("button");
+    btn.className = "preset-btn";
+    btn.textContent = (n>=10?Math.round(n):n.toFixed(2)) + "x";
+    btn.onclick = ()=> { addRound(n); lastAction.textContent = "ADDED " + n + "x"; statusBadge.textContent = "READY"; };
+    presetGrid.appendChild(btn);
+  });
+}
+
+/* --- History render --- */
+function renderHistory(){
+  historyList.innerHTML = "";
+  const tailList = state.rounds.slice(-40);
+  tailList.forEach(m=>{
+    const b = document.createElement("div");
+    b.className = "badge";
+    b.textContent = m + "x";
+    historyList.appendChild(b);
+  });
+}
+
+/* --- Core add/clear --- */
+function addRound(val){
+  if(!isFinite(val) || val <= 0) return;
+  state.rounds.push(round2(val));
+  if(state.rounds.length > 300) state.rounds.shift();
+  state.history.push({t:Date.now(),mult:round2(val)});
+  saveState();
+  renderHistory();
+}
+function clearAll(){
+  if(!confirm("CLEAR ALL ROUNDS?")) return;
+  state.rounds = [];
+  state.history = [];
+  saveState();
+  renderHistory();
+}
+
+/* --- Simple probability-based prediction (mean ± sd) --- */
+function mean(arr){ if(!arr.length) return 0; return arr.reduce((a,b)=>a+b,0)/arr.length; }
+function sd(arr){
+  if(!arr.length) return 0;
+  const m = mean(arr);
+  const s = Math.sqrt(arr.reduce((acc,x)=>acc + Math.pow(x-m,2),0)/arr.length);
+  return s;
+}
+
+/* Map coefficient of variation to confidence (65% - 92%) */
+function cvToConfidence(cv){
+  const minC = 65, maxC = 92;
+  const maxCv = 0.6; // cv above this is low confidence
+  const ratio = Math.min(cv / maxCv, 1);
+  // confidence drops linearly as ratio increases
+  return Math.round(maxC - (maxC - minC) * ratio);
+}
+
+/* --- Analysis routine --- */
+function analyze(){
+  if(state.rounds.length < 1){ alert("ADD AT LEAST ONE ROUND"); return; }
+  // use up to last 10 rounds for stability (or all if fewer)
+  const window = tail(10);
+  const arr = window.slice().map(x=>Number(x));
+  const m = mean(arr);
+  const s = sd(arr);
+  // avoid degenerate small values
+  const low = Math.max(1.00, round2(m - s));
+  const high = round2(m + s);
+  const cv = (m===0?0:s / m);
+  let conf = cvToConfidence(cv);
+  // small tweak: if very little data, keep confidence modest
+  if(arr.length < 3) conf = Math.max(conf - 8, 55);
+  // display lively
+  predRange.textContent = `${low}x → ${high}x`;
+  predConf.textContent = `${conf}%`;
+  lastAction.textContent = `ANALYSED (${arr.length} rounds)`;
+  // animate plane
+  flyPlane();
+}
+
+/* --- Plane animation --- */
+const planeEl = document.getElementById("plane");
+function flyPlane(){
+  planeEl.style.transition = 'none';
+  planeEl.style.opacity = '1';
+  planeEl.style.right = '-220px';
+  // force reflow
+  void planeEl.offsetWidth;
+  const end = window.innerWidth + 220;
+  planeEl.style.transition = 'right 850ms linear, opacity 450ms linear';
+  planeEl.style.right = end + 'px';
+  setTimeout(()=>{ planeEl.style.opacity = '0'; }, 700);
+  setTimeout(()=>{ planeEl.style.right = '-220px'; }, 1000);
+}
+
+/* --- License handling (no hints) --- */
+const licenseOverlay = document.getElementById("licenseOverlay");
+const licenseInput = document.getElementById("licenseInput");
+const licenseSubmit = document.getElementById("licenseSubmit");
+const licenseError = document.getElementById("licenseError");
+const mainUI = document.getElementById("mainUI");
+
+function isValidKey(k){
+  if(typeof k !== 'string') return false;
+  const m = k.trim().toUpperCase().match(/^ROB\-AVI\-(\d{3})$/);
+  if(!m) return false;
+  const n = parseInt(m[1],10);
+  return n >= 1 && n <= 999;
+}
+
+function isExpired(){
+  return new Date() > EXPIRY;
+}
+
+licenseSubmit.addEventListener("click", ()=>{
+  licenseError.style.display = 'none';
+  const val = licenseInput.value.trim().toUpperCase();
+  if(!isValidKey(val)){
+    licenseError.textContent = "INVALID LICENSE";
+    licenseError.style.display = 'block';
+    return;
+  }
+  if(isExpired()){
+    licenseError.textContent = "LICENSES EXPIRED";
+    licenseError.style.display = 'block';
+    return;
+  }
+  // accept and unlock
+  state.activeKey = val;
+  saveState();
+  licenseOverlay.style.display = 'none';
+  mainUI.style.display = 'block';
+  statusBadge.textContent = 'UNLOCKED';
+  // init UI
+  renderPresets();
+  renderHistory();
+});
+
+/* --- Wire up buttons --- */
+document.getElementById("addCustom").addEventListener("click", ()=>{
+  const v = document.getElementById("customInput").value.trim();
+  const num = parseFloat(v);
+  if(!isFinite(num) || num <= 0){ alert("ENTER VALID MULTIPLIER (E.G. 1.23)"); return; }
+  addRound(num);
+  document.getElementById("customInput").value = "";
+});
+document.getElementById("clearAll").addEventListener("click", clearAll);
+document.getElementById("analyzeBtn").addEventListener("click", analyze);
+
+/* --- Init --- */
+loadState();
+// if previously unlocked and not expired, show main
+if(state.activeKey && !isExpired()){
+  licenseOverlay.style.display = 'none';
+  mainUI.style.display = 'block';
+  statusBadge.textContent = 'UNLOCKED';
+  renderPresets();
+  renderHistory();
+}else{
+  licenseOverlay.style.display = 'flex';
+  mainUI.style.display = 'none';
+}
+</script>
+</body>
+</html>
